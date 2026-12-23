@@ -34,7 +34,7 @@
       color: var(--ink);
       font: 1.0625rem/1.6 var(--serif);
     }
-    .page { max-width: 58rem; margin: 0 auto; padding: 0 1.5rem; }
+    .page { max-width: 58rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
     a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -82,13 +82,6 @@
     .dated { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; }
     .dated .when { color: var(--muted); font: .9375rem/1.7 var(--sans); white-space: nowrap; }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 1.5rem 0 3rem;
-      color: var(--muted);
-      font: .875rem/1.6 var(--sans);
-    }
-
     @media (max-width: 44rem) {
       .intro { grid-template-columns: 1fr; gap: 1.75rem; padding: 1rem 0 2.5rem; }
       .intro img { width: 9rem; }
@@ -107,7 +100,7 @@
       <a href="#research">Research</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
-      <!-- When you have a CV online: <a href="assets/cv.pdf">CV (PDF)</a> -->
+      <a href="assets/cv/CV_Pau_Dura_Diez.pdf">CV</a>
     </nav>
 
     <main>
@@ -122,6 +115,7 @@
           <ul class="links">
             <li><a href="mailto:pau.dura@uv.es">pau.dura@uv.es</a></li>
             <li><a href="https://scholar.google.com/citations?user=Au9OdJcAAAAJ">Google Scholar</a></li>
+            <li><a href="https://www.linkedin.com/in/paudura">LinkedIn</a></li>
           </ul>
         </div>
         <div class="photo">
@@ -142,21 +136,17 @@
             <article class="entry">
               <p class="title">Beyond Goods: The Euro’s Heterogeneous Impact on Cross-Border Services Trade</p>
               <p>With Silviano Esteve-Pérez and Salvador Gil-Pareja</p>
-              <p class="meta">2026</p>
-            </article>
-          </div>
-
-          <div class="group">
-            <h3>Journal articles</h3>
-            <article class="entry">
-              <p class="title"><a href="https://doi.org/10.32796/ice.2026.945.8001" lang="es">El impacto macroeconómico del gasto en defensa desde una perspectiva sectorial</a></p>
-              <p>With Javier Quintana and Juan Rojas</p>
-              <p class="meta">ICE, Revista de Economía, 945, 73–90, 2026. Also <a href="https://www.bde.es/wbe/en/publicaciones/analisis-economico-investigacion/documentos-ocasionales/el-impacto-macroeconomico-del-gasto-en-defensa-desde-una-perspectiva-sectorial.html">Banco de España Occasional Paper 2627</a></p>
+              <p class="meta">Working paper, 2026</p>
             </article>
           </div>
 
           <div class="group">
             <h3>Policy papers</h3>
+            <article class="entry">
+              <p class="title"><a href="https://doi.org/10.32796/ice.2026.945.8001" lang="es">El impacto macroeconómico del gasto en defensa desde una perspectiva sectorial</a></p>
+              <p>With Javier Quintana and Juan Rojas</p>
+              <p class="meta">ICE, Revista de Economía, 945, 73–90, 2026. Also <a href="https://www.bde.es/wbe/en/publicaciones/analisis-economico-investigacion/documentos-ocasionales/el-impacto-macroeconomico-del-gasto-en-defensa-desde-una-perspectiva-sectorial.html">Banco de España Occasional Paper 2627</a></p>
+            </article>
             <article class="entry">
               <p class="title"><a href="https://doi.org/10.2873/6923365">The Economic Impact of the European Single Market</a></p>
               <p>With Paolo Pasimeni</p>
@@ -177,7 +167,7 @@
           <article class="entry dated">
             <p class="title">Deutsche Bundesbank</p>
             <p class="when">Sep 2026 – present</p>
-            <p>Frankfurt am Main</p>
+            <p>Research Intern, DG Economics</p>
           </article>
           <article class="entry dated">
             <p class="title">Banco de España</p>
@@ -213,10 +203,6 @@
         </div>
       </section>
     </main>
-
-    <footer>
-      <p>The views expressed here are my own and do not necessarily reflect those of the institutions I work or have worked for.</p>
-    </footer>
   </div>
 </body>
 </html>
