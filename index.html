@@ -1,130 +1,222 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>About — Pau Durá Díez</title>
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <script defer src="assets/js/main.js"></script> 
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pau Durá Díez | Economist, international trade</title>
+  <meta name="description" content="Pau Durá Díez is a PhD candidate at the Universitat de València working on international trade and European economic policy.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #17202e;
+      --muted: #596476;
+      --line: #d9dfe8;
+      --accent: #1d45b0;
+      --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11161f;
+        --ink: #e6eaf1;
+        --muted: #9ba6b8;
+        --line: #2b3444;
+        --accent: #92adff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.0625rem/1.6 var(--serif);
+    }
+    .page { max-width: 58rem; margin: 0 auto; padding: 0 1.5rem; }
+    a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    h1, h2, h3, p, ul { margin: 0; }
+
+    /* Navigation */
+    nav {
+      display: flex; flex-wrap: wrap; gap: .25rem 1.5rem;
+      padding: 1.5rem 0;
+      font: .9375rem/1.6 var(--sans);
+    }
+    nav a { color: var(--ink); text-decoration: none; padding: .25rem 0; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Introduction */
+    .intro {
+      display: grid; grid-template-columns: 1fr 13rem; gap: 3rem;
+      align-items: start;
+      padding: 3rem 0 4rem;
+    }
+    h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.1; font-weight: 700; letter-spacing: -.015em; }
+    .role { margin-top: .75rem; color: var(--muted); font: 1.0625rem/1.5 var(--sans); }
+    .bio { margin-top: 1.5rem; max-width: 36rem; }
+    .bio p + p { margin-top: .9rem; }
+    .links {
+      display: flex; flex-wrap: wrap; gap: .25rem 1.5rem;
+      margin-top: 1.5rem; padding: 0; list-style: none;
+      font: .9375rem/1.8 var(--sans);
+    }
+    .intro img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 4px; }
+
+    /* Sections: label on the left, entries on the right */
+    section {
+      display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem 2rem;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+    h2 { font-size: 1.375rem; line-height: 1.3; }
+    .group + .group { margin-top: 2.5rem; }
+    .group > h3 { font: 600 .9375rem/1.5 var(--sans); color: var(--muted); margin-bottom: 1rem; }
+    .entry + .entry { margin-top: 1.6rem; }
+    .entry .title { font-size: 1.125rem; line-height: 1.4; font-weight: 700; }
+    .entry p:not(.title) { margin-top: .2rem; }
+    .meta { color: var(--muted); font: .9375rem/1.55 var(--sans); }
+    .dated { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; }
+    .dated .when { color: var(--muted); font: .9375rem/1.7 var(--sans); white-space: nowrap; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 0 3rem;
+      color: var(--muted);
+      font: .875rem/1.6 var(--sans);
+    }
+
+    @media (max-width: 44rem) {
+      .intro { grid-template-columns: 1fr; gap: 1.75rem; padding: 1rem 0 2.5rem; }
+      .intro img { width: 9rem; }
+      .photo { order: -1; }
+      section { grid-template-columns: 1fr; padding: 2rem 0; }
+      .dated { grid-template-columns: 1fr; }
+      .dated .when { order: -1; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print { nav { display: none; } }
+  </style>
 </head>
 <body>
-  <div id="header-placeholder"></div>
+  <div class="page">
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <!-- When you have a CV online: <a href="assets/cv.pdf">CV (PDF)</a> -->
+    </nav>
 
-  <main class="container">
-    <section class="about-hero card">
-      <div class="profile-photo">
-        <img src="assets/img/profile.jpg" alt="Portrait of myself" />
-      </div>
-      <div class="bio">
-        <h1>Pau Durá Díez</h1>
-        <p><strong>PhD candidate (Universitat de València)</strong>. 
-          <p>I am an economist interested in international trade and European economic policy. I hold a Master in European Economic Studies from the College of Europe in Bruges and a Bachelor in International Business from the Universitat de València.</p>
-          <p>I have worked as a Research Assistant at the Bank of Spain, in the Division of Public Sector Analysis and Economic Policy, and as a Blue Book Trainee at the European Commission’s Chief Economist Team (DG GROW). </p>
-  <p class="contact-line">
-    📍 Based in Valencia, Spain ·
-    ✉️ <a href="mailto:pau.dura@uv.es">pau.dura@uv.es</a>
-  </p>
-</div>
-    </div>
-    </section>
-    
-<section class="card">
-  <h2>Research</h2>
+    <main>
+      <header class="intro">
+        <div>
+          <h1>Pau Durá Díez</h1>
+          <p class="role">PhD candidate in Economics, Universitat de València</p>
+          <div class="bio">
+            <p>I am an economist working on international trade and European economic policy. My research looks at how the euro affects cross-border trade in services, and at the macroeconomic effects of defence spending.</p>
+            <p>I am currently at the Deutsche Bundesbank in Frankfurt. Before that I worked at the Banco de España and in the Chief Economist Team of the European Commission’s DG GROW.</p>
+          </div>
+          <ul class="links">
+            <li><a href="mailto:pau.dura@uv.es">pau.dura@uv.es</a></li>
+            <li><a href="https://scholar.google.com/citations?user=Au9OdJcAAAAJ">Google Scholar</a></li>
+          </ul>
+        </div>
+        <div class="photo">
+          <img src="assets/img/profile.jpg" alt="Portrait of Pau Durá Díez" width="416" height="520">
+        </div>
+      </header>
 
-  <div class="research-list">
+      <section id="research">
+        <h2>Research</h2>
+        <div>
+          <div class="group">
+            <h3>Working papers</h3>
+            <article class="entry">
+              <p class="title"><a href="https://doi.org/10.53479/44605">The Macroeconomic Effects of Defence Expenditure: Evidence from Spain</a></p>
+              <p>With Mario Alloza, Rubén Domínguez-Díaz and Iacopo Varotto</p>
+              <p class="meta">Banco de España Working Paper 2637, 2026</p>
+            </article>
+            <article class="entry">
+              <p class="title">Beyond Goods: The Euro’s Heterogeneous Impact on Cross-Border Services Trade</p>
+              <p>With Silviano Esteve-Pérez and Salvador Gil-Pareja</p>
+              <p class="meta">2026</p>
+            </article>
+          </div>
 
-    <article class="research-item">
-      <h3>Beyond Goods: The Euro's Heterogeneous Impact on Cross-Border Services Trade</h3>
+          <div class="group">
+            <h3>Journal articles</h3>
+            <article class="entry">
+              <p class="title"><a href="https://doi.org/10.32796/ice.2026.945.8001" lang="es">El impacto macroeconómico del gasto en defensa desde una perspectiva sectorial</a></p>
+              <p>With Javier Quintana and Juan Rojas</p>
+              <p class="meta">ICE, Revista de Economía, 945, 73–90, 2026. Also <a href="https://www.bde.es/wbe/en/publicaciones/analisis-economico-investigacion/documentos-ocasionales/el-impacto-macroeconomico-del-gasto-en-defensa-desde-una-perspectiva-sectorial.html">Banco de España Occasional Paper 2627</a></p>
+            </article>
+          </div>
 
-      <p class="authors">
-        Co-authored with Silviano Esteve-Pérez and Salvador Gil-Pareja
-      </p>
-    </article>
+          <div class="group">
+            <h3>Policy papers</h3>
+            <article class="entry">
+              <p class="title"><a href="https://doi.org/10.2873/6923365">The Economic Impact of the European Single Market</a></p>
+              <p>With Paolo Pasimeni</p>
+              <p class="meta">European Commission, Single Market Economics Papers WP2025/43, 2025</p>
+            </article>
+            <article class="entry">
+              <p class="title"><a href="https://doi.org/10.2873/4863415">EU-China FDI: Recent Trends and Implications on EU Exposure</a></p>
+              <p>With Frank Vandermeeren</p>
+              <p class="meta">European Commission, Single Market Economics Briefs, 2024</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <article class="research-item">
-      <h3>The Macroeconomic Effects of Defence Expenditure: Evidence from Spain</h3>
+      <section id="experience">
+        <h2>Experience</h2>
+        <div>
+          <article class="entry dated">
+            <p class="title">Deutsche Bundesbank</p>
+            <p class="when">Sep 2026 – present</p>
+            <p>Frankfurt am Main</p>
+          </article>
+          <article class="entry dated">
+            <p class="title">Banco de España</p>
+            <p class="when">Sep 2024 – Sep 2025</p>
+            <p>Research Assistant, Public Sector Analysis and Economic Policy Division, DG Economics</p>
+          </article>
+          <article class="entry dated">
+            <p class="title">European Commission</p>
+            <p class="when">Mar 2024 – Jul 2024</p>
+            <p>Blue Book Trainee, Chief Economist Team, DG GROW</p>
+          </article>
+        </div>
+      </section>
 
-      <p class="authors">
-        Co-authored with Mario Alloza, Rubén Domínguez and Iacopo Varotto
-      </p>
+      <section id="education">
+        <h2>Education</h2>
+        <div>
+          <article class="entry dated">
+            <p class="title">PhD in Economics</p>
+            <p class="when">2025 – present</p>
+            <p>Universitat de València</p>
+          </article>
+          <article class="entry dated">
+            <p class="title">Master in European Economic Studies</p>
+            <p class="when">2022 – 2023</p>
+            <p>College of Europe, Bruges. Laureate of the Economics Department (best student of the promotion)</p>
+          </article>
+          <article class="entry dated">
+            <p class="title">Bachelor in International Business</p>
+            <p class="when">2018 – 2022</p>
+            <p>Universitat de València</p>
+          </article>
+        </div>
+      </section>
+    </main>
 
-    </article>
-
+    <footer>
+      <p>The views expressed here are my own and do not necessarily reflect those of the institutions I work or have worked for.</p>
+    </footer>
   </div>
-</section>
-
-  
-</section>
-<!-- Education -->
-<section class="card">
-  <h2>Education</h2>
-
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-date">2025 – Present</div>
-      <div class="timeline-content">
-        <h3>PhD Candidate in Economics</h3>
-        <p><strong>Universitat de València</strong></p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">2022 – 2023</div>
-      <div class="timeline-content">
-        <h3>Master in European Economic Studies</h3>
-        <p><strong>College of Europe, Bruges (Belgium)</strong></p>
-        <p>
-          Laureate of the Economics Department (Best Student of the Promotion)
-        </p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">2018 – 2022</div>
-      <div class="timeline-content">
-        <h3>Bachelor in International Business</h3>
-        <p><strong>Universitat de València</strong></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Work Experience -->
-<section class="card">
-  <h2>Work Experience</h2>
-
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-date">Sep 2024 – Sep 2025</div>
-      <div class="timeline-content">
-        <h3>Research Assistant</h3>
-        <p><strong>Bank of Spain</strong></p>
-        <p>
-          Division of Public Sector Analysis and Economic Policy,
-          DG Economics.
-        </p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-date">Mar 2024 – Jul 2024</div>
-      <div class="timeline-content">
-        <h3>Blue Book Trainee</h3>
-        <p><strong>European Commission</strong></p>
-        <p>Chief Economist Team, DG GROW.</p>
-      </div>
-    </div>
-
-  
-</section>
-      </main>
-
-  <div id="footer-placeholder"></div>
-
-  <script>
-    loadHTML('header-placeholder', 'partials/header.html');
-    loadHTML('footer-placeholder', 'partials/footer.html');
-  </script>
 </body>
 </html>
